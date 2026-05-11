@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Greenart Café & Diner — Bavdhan, Pune</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #1a2e1e;
+    --forest-deep: #0d1a10;
+    --forest-mid: #243328;
+    --gold: #d4ad52;
+    --gold-light: #e8d285;
+    --gold-pale: #f4e8b8;
+    --cream: #f5ede0;
+    --cream-dark: #e8d9c4;
+    --white: #fdfaf6;
+    --dark: #080f09;
+    --charcoal: #1c1c1c;
+    --glass: rgba(255,255,255,0.06);
+    --glass-border: rgba(201,168,76,0.2);
+    --transition: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  p { line-height: 1.8; }
+
+  body {
+    background: var(--dark);
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+    cursor: auto;
+  }
+
+  /* ─── SCROLL PROGRESS ─── */
+  .scroll-progress {
+    position: fixed; top: 0; left: 0; height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    z-index: 1000; width: 0%; transition: width 0.1s linear;
+  }
+
+  /* ─── NAVIGATION ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 900; padding: 0 48px;
+    height: 80px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: linear-gradient(to bottom, rgba(8,15,9,0.7) 0%, transparent 100%);
+    transition: height 0.4s ease, background 0.4s ease;
+    overflow: hidden;
+  }
+  nav.scrolled {
+    height: 70px;
+    background: rgba(8,15,9,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+  .logo { height: 110px; width: auto; opacity: 0.96; transition: opacity 0.3s ease; display: block; align-self: center; flex-shrink: 0; margin-top: auto; margin-bottom: auto; }
+  .logo:hover { opacity: 1; }
+  .hamburger {
+    width: 44px; height: 44px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 6px;
+    background: none; border: none; padding: 8px;
+    border-radius: 50%; transition: background 0.3s ease;
+  }
+  .hamburger:hover { background: rgba(201,168,76,0.08); }
+  .hamburger span {
+    display: block; height: 2px; background: var(--gold-light);
+    transition: all 0.4s var(--transition);
+    border-radius: 1px;
+  }
+  .hamburger span:nth-child(1) { width: 28px; }
+  .hamburger span:nth-child(2) { width: 20px; }
+  .hamburger span:nth-child(3) { width: 24px; }
+  .hamburger.open span:nth-child(1) { width: 24px; transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; width: 0; }
+  .hamburger.open span:nth-child(3) { width: 24px; transform: translateY(-7px) rotate(-45deg); }
+
+  /* ─── MOBILE MENU ─── */
+  .mobile-menu {
+    position: fixed; inset: 0; z-index: 800;
+    background: rgba(8,15,9,0.97);
+    backdrop-filter: blur(30px);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.5s var(--transition);
+  }
+  .mobile-menu.open { opacity: 1; pointer-events: all; }
+  .mobile-menu nav-links { display: flex; flex-direction: column; gap: 40px; text-align: center; }
+  .menu-link {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 300;
+    color: var(--cream); text-decoration: none;
+    letter-spacing: 0.08em;
+    transition: color 0.3s ease, transform 0.3s ease;
+    display: block; transform: translateY(20px); opacity: 0;
+    transition: all 0.5s var(--transition);
+  }
+  .mobile-menu.open .menu-link {
+    opacity: 1; transform: translateY(0);
+  }
+  .mobile-menu.open .menu-link:nth-child(1) { transition-delay: 0.1s; }
+  .mobile-menu.open .menu-link:nth-child(2) { transition-delay: 0.18s; }
+  .mobile-menu.open .menu-link:nth-child(3) { transition-delay: 0.26s; }
+  .mobile-menu.open .menu-link:nth-child(4) { transition-delay: 0.34s; }
+  .menu-link:hover { color: var(--gold); }
+
+  /* ─── HERO SECTION ─── */
+  #hero {
+    position: relative; width: 100%; height: 100vh;
+    overflow: hidden; display: flex; align-items: flex-end;
+  }
+  #hero-video {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center;
+    z-index: 0;
+  }
+  .hero-overlay {
+    position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(
+      to bottom,
+      rgba(8,15,9,0.2) 0%,
+      rgba(8,15,9,0.1) 40%,
+      rgba(8,15,9,0.6) 80%,
+      rgba(8,15,9,0.95) 100%
+    );
+  }
+  .hero-vignette {
+    position: absolute; inset: 0; z-index: 2;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(8,15,9,0.4) 100%);
+  }
+  .hero-bottom {
+    position: relative; z-index: 3;
+    padding: 0 48px 60px;
+    display: flex; align-items: flex-end; justify-content: space-between;
+    width: 100%;
+  }
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(0.7rem, 1vw, 0.85rem);
+    font-weight: 300; letter-spacing: 0.3em;
+    color: var(--gold-light); text-transform: uppercase;
+    opacity: 0; animation: fadeUp 1s ease 1.5s forwards;
+  }
+  .hero-scroll-hint {
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    opacity: 0; animation: fadeUp 1s ease 2s forwards;
+  }
+  .hero-scroll-hint span {
+    font-size: 0.65rem; letter-spacing: 0.25em;
+    text-transform: uppercase; color: rgba(201,168,76,0.6);
+  }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.1); }
+  }
+
+  /* ─── HEADLINE + CTA ─── */
+  #headline {
+    background: var(--dark);
+    padding: 80px 24px;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  #headline::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(26,46,30,0.6) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .headline-eyebrow {
+    font-size: 0.7rem; letter-spacing: 0.4em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 28px; opacity: 0;
+    animation: fadeUp 0.9s ease 0.2s forwards;
+  }
+  .headline-main {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4rem, 10vw, 9rem);
+    font-weight: 300; line-height: 0.9;
+    color: var(--cream); letter-spacing: -0.01em;
+    margin-bottom: 52px; opacity: 0;
+    animation: fadeUp 1s ease 0.4s forwards;
+  }
+  .headline-main em {
+    font-style: italic; color: var(--gold-light);
+  }
+  .cta-group {
+    display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 1s ease 0.7s forwards;
+  }
+
+  /* ─── LUXURY CTA BUTTONS ─── */
+  .btn {
+    position: relative; overflow: hidden;
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 18px 52px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; font-weight: 500;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 60px;
+    transition: transform 0.45s cubic-bezier(0.23,1,0.32,1), box-shadow 0.45s ease;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Shine sweep */
+  .btn::after {
+    content: '';
+    position: absolute; top: 0; left: -100%;
+    width: 60%; height: 100%;
+    background: linear-gradient(120deg, transparent 20%, rgba(255,255,255,0.18) 50%, transparent 80%);
+    transition: left 0.55s ease;
+    pointer-events: none;
+  }
+  .btn:hover::after { left: 160%; }
+
+  /* Primary — warm gold fill */
+  .btn-primary {
+    background: linear-gradient(135deg, #c9a84c 0%, #e2c97e 45%, #c9a84c 100%);
+    background-size: 200% 200%;
+    color: #0d1a10;
+    border: none;
+    box-shadow:
+      0 4px 20px rgba(201,168,76,0.35),
+      0 1px 0 rgba(255,255,255,0.25) inset,
+      0 -1px 0 rgba(0,0,0,0.15) inset;
+    animation: fadeUp 1s ease 0.7s forwards, btnPulse 3.5s ease-in-out infinite 2s;
+  }
+  @keyframes btnPulse {
+    0%   { box-shadow: 0 4px 20px rgba(212,173,82,0.35), 0 1px 0 rgba(255,255,255,0.25) inset, 0 -1px 0 rgba(0,0,0,0.15) inset; }
+    30%  { box-shadow: 0 6px 32px rgba(212,173,82,0.65), 0 0 18px rgba(212,173,82,0.3), 0 1px 0 rgba(255,255,255,0.3) inset, 0 -1px 0 rgba(0,0,0,0.15) inset; }
+    60%  { box-shadow: 0 4px 20px rgba(212,173,82,0.35), 0 1px 0 rgba(255,255,255,0.25) inset, 0 -1px 0 rgba(0,0,0,0.15) inset; }
+    100% { box-shadow: 0 4px 20px rgba(212,173,82,0.35), 0 1px 0 rgba(255,255,255,0.25) inset, 0 -1px 0 rgba(0,0,0,0.15) inset; }
+  }
+  .btn-primary:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow:
+      0 12px 40px rgba(201,168,76,0.5),
+      0 4px 16px rgba(201,168,76,0.3),
+      0 1px 0 rgba(255,255,255,0.3) inset;
+  }
+  .btn-primary:active { transform: translateY(-1px) scale(0.99); }
+
+  /* Outline — glassmorphism */
+  .btn-outline {
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    color: var(--cream);
+    border: 2px solid rgba(212,173,82,0.4);
+    box-shadow:
+      0 4px 24px rgba(0,0,0,0.25),
+      0 1px 0 rgba(255,255,255,0.08) inset;
+  }
+  .btn-outline:hover {
+    background: rgba(212,173,82,0.08);
+    border-color: rgba(212,173,82,0.75);
+    color: var(--gold-light);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow:
+      0 12px 40px rgba(212,173,82,0.18),
+      0 0 0 1px rgba(212,173,82,0.2),
+      0 1px 0 rgba(255,255,255,0.1) inset;
+  }
+  .btn-outline:active { transform: translateY(-1px) scale(0.99); }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    width: 60px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto;
+  }
+
+  /* ─── ABOUT SECTION ─── */
+  #about {
+    background: var(--forest-deep);
+    position: relative; overflow: hidden;
+  }
+  .about-image-wrap {
+    width: 100%; height: clamp(400px, 60vh, 700px);
+    overflow: hidden; position: relative;
+  }
+  .about-image-wrap::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(8,15,9,0.2) 0%, rgba(13,26,16,0.5) 100%);
+  }
+  .about-img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center;
+    transform: scale(1.05);
+    transition: transform 8s ease;
+  }
+  .about-image-wrap:hover .about-img { transform: scale(1); }
+  .about-content {
+    padding: 80px 24px;
+    max-width: 820px; margin: 0 auto; text-align: center;
+  }
+  .section-label {
+    font-size: 0.65rem; letter-spacing: 0.45em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 24px; display: block;
+  }
+  .about-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 300; color: var(--cream);
+    margin-bottom: 32px; letter-spacing: 0.05em;
+  }
+  .about-subline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    font-style: italic; color: var(--gold-light);
+    margin-bottom: 44px; line-height: 1.6;
+  }
+  .about-body {
+    font-size: clamp(1rem, 1.3vw, 1.05rem);
+    line-height: 1.95;
+    color: rgba(245,237,224,0.7);
+    letter-spacing: 0.02em;
+  }
+  .about-body p { margin-bottom: 22px; }
+  .about-body p:last-child { margin-bottom: 0; font-style: italic; color: var(--gold-pale); }
+
+  /* ─── MENU SECTION ─── */
+  #menu {
+    background: var(--dark);
+    padding: 80px 0;
+    position: relative; overflow: hidden;
+  }
+  #menu::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), transparent);
+  }
+  .menu-header {
+    padding: 0 24px;
+    margin-bottom: 64px; text-align: center;
+  }
+  .menu-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 300; color: var(--cream);
+    letter-spacing: 0.05em; margin-bottom: 16px;
+  }
+  .menu-subtitle {
+    font-size: 0.85rem; color: rgba(245,237,224,0.5);
+    letter-spacing: 0.15em; font-weight: 300;
+  }
+
+  /* Horizontal scroll track */
+  .menu-track-wrap {
+    position: relative;
+    padding: 0 24px;
+  }
+  .menu-track {
+    display: flex; gap: 24px;
+    overflow-x: auto; padding-bottom: 20px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; cursor: grab;
+  }
+  .menu-track::-webkit-scrollbar { display: none; }
+  .menu-track.grabbing { cursor: grabbing; }
+
+  /* Menu Card */
+  .menu-card {
+    flex: 0 0 clamp(280px, 35vw, 360px);
+    scroll-snap-align: start;
+    background: var(--forest-mid);
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 4px; overflow: hidden;
+    position: relative; cursor: none;
+    transition: transform 0.5s var(--transition), border-color 0.4s ease, box-shadow 0.4s ease;
+  }
+  .menu-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(201,168,76,0.3);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 40px rgba(201,168,76,0.06);
+  }
+  .menu-card-img {
+    width: 100%; height: 260px;
+    object-fit: cover;
+    transition: transform 0.7s var(--transition);
+    display: block;
+  }
+  .menu-card:hover .menu-card-img { transform: scale(1.05); }
+  .menu-card-img-wrap { overflow: hidden; position: relative; }
+  .menu-card-img-wrap::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 50%;
+    background: linear-gradient(to top, var(--forest-mid), transparent);
+  }
+  .menu-card-body {
+    padding: 28px 28px 32px;
+  }
+  .menu-card-category {
+    font-size: 0.6rem; letter-spacing: 0.35em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 10px; display: block;
+  }
+  .menu-card-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 400;
+    color: var(--cream); line-height: 1.2; margin-bottom: 12px;
+  }
+  .menu-card-desc {
+    font-size: 0.8rem; line-height: 1.8;
+    color: rgba(245,237,224,0.5); font-weight: 300;
+  }
+  .menu-card-line {
+    width: 28px; height: 1px;
+    background: var(--gold); margin: 18px 0;
+    transition: width 0.4s ease;
+  }
+  .menu-card:hover .menu-card-line { width: 50px; }
+
+  /* Scroll indicators */
+  .scroll-dots {
+    display: flex; justify-content: center; gap: 8px;
+    margin-top: 44px; padding: 0 24px;
+  }
+  .scroll-dot {
+    width: 24px; height: 1px; background: rgba(201,168,76,0.2);
+    transition: all 0.4s ease; cursor: none;
+  }
+  .scroll-dot.active { width: 48px; background: var(--gold); }
+
+  /* ─── FOOD PLACEHOLDER VISUALS (CSS-generated) ─── */
+  .food-visual {
+    width: 100%; height: 260px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .fv-torte { background: radial-gradient(ellipse at 40% 40%, #3d1f08 0%, #1a0a02 60%, #0d1a10 100%); }
+  .fv-coffee { background: radial-gradient(ellipse at 50% 30%, #2c1a08 0%, #150d04 50%, #0d1a10 100%); }
+  .fv-pizza { background: radial-gradient(ellipse at 45% 45%, #3a1f08 0%, #2a150a 50%, #0d1a10 100%); }
+  .fv-avocado { background: radial-gradient(ellipse at 40% 40%, #1a3312 0%, #0f2009 50%, #0d1a10 100%); }
+  .fv-hibiscus { background: radial-gradient(ellipse at 50% 30%, #3d1520 0%, #1f0b10 50%, #0d1a10 100%); }
+  .fv-risotto { background: radial-gradient(ellipse at 45% 45%, #1a1a08 0%, #0f0f04 50%, #0d1a10 100%); }
+  .fv-quinoa { background: radial-gradient(ellipse at 40% 35%, #1e3010 0%, #111c08 50%, #0d1a10 100%); }
+  .fv-cheesecake { background: radial-gradient(ellipse at 50% 35%, #3d2a10 0%, #201508 50%, #0d1a10 100%); }
+
+  .fv-icon {
+    font-size: 3rem; opacity: 0.6;
+    filter: drop-shadow(0 0 20px rgba(201,168,76,0.3));
+  }
+
+  /* Food images via background */
+  .menu-card-img-bg {
+    width: 100%; height: 260px;
+    background-size: cover; background-position: center;
+    transition: transform 0.7s var(--transition);
+    transform-origin: center;
+  }
+  .menu-card:hover .menu-card-img-bg { transform: scale(1.06); }
+
+  /* ─── CONTACT SECTION ─── */
+  #contact {
+    background: var(--forest-deep);
+    padding: 80px 24px;
+    position: relative; overflow: hidden;
+  }
+  #contact::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), transparent);
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px; max-width: 1100px; margin: 0 auto;
+    align-items: start;
+  }
+  .contact-left {}
+  .contact-section-label {
+    font-size: 0.65rem; letter-spacing: 0.45em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 20px; display: block;
+  }
+  .contact-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300; color: var(--cream);
+    line-height: 1.2; margin-bottom: 48px;
+  }
+  .contact-info-block { margin-bottom: 36px; }
+  .contact-info-label {
+    font-size: 0.62rem; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 8px; display: block;
+  }
+  .contact-info-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; color: var(--cream-dark);
+    line-height: 1.5; font-weight: 400;
+  }
+  .contact-info-value a {
+    color: inherit; text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  .contact-info-value a:hover { color: var(--gold); }
+  .hours-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 2px; padding: 6px 14px;
+    font-size: 0.75rem; color: var(--gold-light);
+    letter-spacing: 0.1em; margin-top: 6px;
+  }
+  .hours-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: #4caf50; /* default; overridden by JS */
+    animation: pulse-green 2s ease infinite;
+    transition: background 0.6s ease;
+  }
+  .hours-dot.status-open    { background: #4caf50; animation: pulse-green 2s ease infinite; }
+  .hours-dot.status-warning { background: #f59e0b; animation: pulse-amber 2s ease infinite; }
+  .hours-dot.status-closed  { background: #6b7280; animation: none; box-shadow: none; }
+  @keyframes pulse-green {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(76,175,80,0.4); }
+    50%       { box-shadow: 0 0 0 6px rgba(76,175,80,0); }
+  }
+  @keyframes pulse-amber {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(245,158,11,0.5); }
+    50%       { box-shadow: 0 0 0 6px rgba(245,158,11,0); }
+  }
+
+  .contact-right {}
+  .reserve-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 300;
+    color: var(--cream); margin-bottom: 28px;
+    letter-spacing: 0.04em;
+  }
+  .reserve-btn {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 100%; padding: 20px 24px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 2px; text-decoration: none;
+    color: var(--cream); margin-bottom: 12px;
+    backdrop-filter: blur(10px);
+    transition: all 0.4s var(--transition);
+    cursor: none;
+  }
+  .reserve-btn:hover {
+    background: rgba(201,168,76,0.08);
+    border-color: rgba(201,168,76,0.4);
+    transform: translateX(6px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+  .reserve-btn-name {
+    font-size: 0.85rem; letter-spacing: 0.12em;
+    text-transform: uppercase; font-weight: 400;
+  }
+  .reserve-btn-arrow {
+    font-size: 0.85rem; color: var(--gold);
+    transition: transform 0.3s ease;
+  }
+  .reserve-btn:hover .reserve-btn-arrow { transform: translateX(4px); }
+
+  /* ─── LUXURY LOCATION / SOCIAL CTAs ─── */
+  .luxury-cta-btn {
+    display: flex; align-items: center; gap: 14px;
+    width: 100%; padding: 18px 24px;
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    border: 2px solid rgba(212,173,82,0.25);
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--cream-dark);
+    margin-top: 16px;
+    position: relative; overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.23,1,0.32,1),
+                border-color 0.4s ease,
+                box-shadow 0.4s ease,
+                background 0.4s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .luxury-cta-btn::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.07) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+  .luxury-cta-btn::after {
+    content: '';
+    position: absolute; top: 0; left: -80%;
+    width: 50%; height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.07), transparent);
+    transition: left 0.6s ease;
+    pointer-events: none;
+  }
+  .luxury-cta-btn:hover {
+    border-color: rgba(201,168,76,0.5);
+    background: rgba(201,168,76,0.06);
+    transform: translateY(-3px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.35), 0 0 0 1px rgba(201,168,76,0.15), 0 4px 12px rgba(201,168,76,0.12);
+  }
+  .luxury-cta-btn:hover::before { opacity: 1; }
+  .luxury-cta-btn:hover::after { left: 140%; }
+  .luxury-cta-btn:active { transform: translateY(-1px); }
+
+  .luxury-cta-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 1.1rem;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.2);
+    transition: background 0.3s ease, border-color 0.3s ease;
+  }
+  .luxury-cta-btn:hover .luxury-cta-icon {
+    background: rgba(201,168,76,0.18);
+    border-color: rgba(201,168,76,0.4);
+  }
+  .luxury-cta-icon-insta {
+    background: linear-gradient(135deg, rgba(131,58,180,0.25), rgba(253,29,29,0.2), rgba(252,176,69,0.2));
+    border: 1px solid rgba(252,176,69,0.25);
+  }
+  .luxury-cta-btn:hover .luxury-cta-icon-insta {
+    background: linear-gradient(135deg, rgba(131,58,180,0.4), rgba(253,29,29,0.3), rgba(252,176,69,0.3));
+    border-color: rgba(252,176,69,0.5);
+  }
+  .luxury-cta-text { flex: 1; }
+  .luxury-cta-label {
+    font-size: 0.62rem; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--gold);
+    display: block; margin-bottom: 3px;
+  }
+  .luxury-cta-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; font-weight: 400;
+    color: var(--cream); letter-spacing: 0.03em;
+  }
+  .luxury-cta-arrow {
+    color: rgba(201,168,76,0.5); font-size: 0.9rem;
+    transition: transform 0.35s ease, color 0.3s ease;
+  }
+  .luxury-cta-btn:hover .luxury-cta-arrow { transform: translate(4px, -2px); color: var(--gold); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid rgba(201,168,76,0.08);
+    padding: 20px clamp(24px, 5vw, 80px);
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: gap;
+    gap: 20px;
+  }
+  .footer-logo { height: 32px; opacity: 0.5; }
+  .footer-text {
+    font-size: 0.7rem; color: rgba(245,237,224,0.3);
+    letter-spacing: 0.1em; text-align: center; flex: 1;
+  }
+  .footer-text span { color: var(--gold); opacity: 0.6; }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.9s var(--transition), transform 0.9s var(--transition);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.15s; }
+  .reveal-delay-2 { transition-delay: 0.3s; }
+  .reveal-delay-3 { transition-delay: 0.45s; }
+
+  /* Grain overlay */
+  body::after {
+    content: '';
+    position: fixed; inset: 0; z-index: 9997;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.035;
+  }
+
+  /* ─── CINEMATIC CLOSING IMAGE ─── */
+  .closing-image-wrap {
+    position: relative;
+    width: 100%;
+    margin-top: 64px;
+    overflow: hidden;
+    border-radius: 4px;
+    line-height: 0;
+  }
+  .closing-image {
+    width: 100%;
+    height: clamp(260px, 42vw, 560px);
+    object-fit: cover;
+    object-position: center 40%;
+    display: block;
+    transition: transform 8s ease;
+  }
+  .closing-image-wrap:hover .closing-image { transform: scale(1.03); }
+  .closing-image-fade {
+    position: absolute; inset: 0;
+    background: linear-gradient(
+      to bottom,
+      transparent 50%,
+      rgba(13,26,16,0.55) 80%,
+      rgba(13,26,16,0.92) 100%
+    );
+    pointer-events: none;
+  }
+
+  /* ─── CINEMATIC CLOSING SCENE ─── */
+  .closing-scene {
+    padding: 72px 24px 36px;
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .closing-ornament {
+    display: flex; align-items: center; justify-content: center;
+    gap: 18px; margin-bottom: 48px;
+  }
+  .closing-ornament-line {
+    display: block; height: 1px; width: 60px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.45));
+  }
+  .closing-ornament-line:last-child {
+    background: linear-gradient(90deg, rgba(201,168,76,0.45), transparent);
+  }
+  .closing-body {
+    font-family: 'Jost', sans-serif;
+    font-size: clamp(0.8rem, 1.5vw, 0.92rem);
+    font-weight: 300;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(245,237,224,0.45);
+    line-height: 1.8;
+    margin-bottom: 10px;
+  }
+  .closing-body-accent {
+    color: rgba(201,168,76,0.65);
+    letter-spacing: 0.18em;
+  }
+  .closing-divider {
+    width: 40px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 40px auto;
+  }
+  .closing-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+    margin-bottom: 28px;
+    position: relative;
+  }
+  .closing-quote-mark {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--gold);
+    font-size: 1.3em;
+    line-height: 0;
+    vertical-align: -0.15em;
+    opacity: 0.7;
+    padding: 0 4px;
+  }
+  .closing-attribution {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: rgba(201,168,76,0.4);
+    font-weight: 300;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 0 24px; height: 80px; }
+    nav.scrolled { height: 70px; }
+    .hero-bottom { padding: 0 24px 40px; }
+    #headline { padding: 80px 24px; }
+    .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+    footer { flex-direction: column; text-align: center; }
+    .footer-logo { display: none; }
+    /* 16px minimum body copy on mobile */
+    .about-body { font-size: 1rem; line-height: 1.95; }
+    .menu-card-desc { font-size: 1rem; }
+    .contact-info-value { font-size: 1rem; }
+    .closing-body { font-size: 0.85rem; }
+  }
+  @media (max-width: 480px) {
+    .cta-group { flex-direction: column; align-items: center; }
+    .btn { width: 100%; max-width: 280px; text-align: center; }
+  }
+
+  /* Gold shimmer on logo */
+  @keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Scroll progress -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#"><img src="https://res.cloudinary.com/daodnveud/image/upload/v1778063425/log_ylqol8.png" alt="Greenart Café & Diner" class="logo"></a>
+  <button class="hamburger" id="menuBtn" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <div style="display:flex;flex-direction:column;gap:40px;text-align:center;">
+    <a href="#about" class="menu-link" onclick="closeMenu()">Philosophy</a>
+    <a href="#menu" class="menu-link" onclick="closeMenu()">Menu</a>
+    <a href="#reserve" class="menu-link" onclick="closeMenu()">Reserve</a>
+    <a href="#contact" class="menu-link" onclick="closeMenu()">Find Us</a>
+  </div>
+</div>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <video id="hero-video" autoplay muted loop playsinline preload="auto">
+    <source src="https://res.cloudinary.com/daodnveud/video/upload/v1778249775/Untitled_design_u1gsfd.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-vignette"></div>
+  <div class="hero-bottom">
+    <div class="hero-tagline">Bavdhan, Pune · Est. 2023</div>
+    <div class="hero-scroll-hint">
+      <span>Discover</span>
+      <div class="scroll-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── HEADLINE + CTA ─── -->
+<section id="headline">
+  <div class="headline-eyebrow reveal">Greenart Café & Diner</div>
+  <h1 class="headline-main reveal reveal-delay-1">Nature<br><em>Vibe</em></h1>
+  <div class="cta-group reveal reveal-delay-2">
+    <a href="https://www.eazydiner.com/pune/greenart-cafe-and-diner-bavdhan-pune-708939" target="_blank" rel="noopener" class="btn btn-primary">Find a Table</a>
+    <a href="#menu" class="btn btn-outline">View Menu</a>
+  </div>
+</section>
+
+<!-- ─── ABOUT ─── -->
+<section id="about">
+  <div class="about-image-wrap">
+    <img src="https://res.cloudinary.com/daodnveud/image/upload/v1778321986/cafe_enybof.webp" alt="Greenart Café interior" class="about-img" loading="lazy">
+  </div>
+  <div class="about-content">
+    <span class="section-label reveal">Our Story</span>
+    <h2 class="about-headline reveal reveal-delay-1">Our Philosophy</h2>
+    <p class="about-subline reveal reveal-delay-2">A place where nature breathes into every plate.</p>
+    <div class="divider reveal reveal-delay-2" style="margin-bottom:40px;"></div>
+    <div class="about-body reveal reveal-delay-3">
+      <p>Greenart was born from a simple belief — that food can be art, and every meal deserves to feel like an experience. Nestled in Bavdhan's quiet embrace, we've created a sanctuary where lush greenery, warm light, and honest flavours come together.</p>
+      <p>From our slow-brewed Vietnamese iced coffee to our handcrafted Belgian Hazelnut Torte, everything is made with intention, care, and a quiet reverence for the senses.</p>
+      <p>Come for the food. Stay for the feeling.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MENU ─── -->
+<section id="menu">
+  <div class="menu-header">
+    <span class="section-label reveal">Our Offerings</span>
+    <h2 class="menu-title reveal reveal-delay-1">Crafted With Intention</h2>
+    <p class="menu-subtitle reveal reveal-delay-2">Swipe to explore · Each dish, a quiet celebration</p>
+  </div>
+
+  <div class="menu-track-wrap">
+    <div class="menu-track" id="menuTrack">
+
+      <!-- Belgian Hazelnut Torte -->
+      <div class="menu-card">
+        <div class="menu-card-img-wrap">
+          <img class="menu-card-img" src="https://res.cloudinary.com/daodnveud/image/upload/v1778345751/Flourless_Hazelnut_Chocolate_Torte_with_Ganache_d32vuc.jpg" alt="Belgian Hazelnut Torte" loading="lazy" style="object-position: center 30%;">
+        </div>
+        <div class="menu-card-body">
+          <span class="menu-card-category">Patisserie</span>
+          <div class="menu-card-line"></div>
+          <h3 class="menu-card-name">Belgian Hazelnut Torte</h3>
+          <p class="menu-card-desc">Dark Belgian chocolate, toasted hazelnut praline, gold-dusted ganache — layered with quiet precision.</p>
+        </div>
+      </div>
+
+      <!-- Vietnamese Iced Coffee -->
+      <div class="menu-card">
+        <div class="menu-card-img-wrap">
+          <img class="menu-card-img" src="https://res.cloudinary.com/daodnveud/image/upload/v1778345751/Caffeine_fix_xiiu2o.jpg" alt="Vietnamese Iced Coffee" loading="lazy" style="object-position: center center;">
+        </div>
+        <div class="menu-card-body">
+          <span class="menu-card-category">Beverages</span>
+          <div class="menu-card-line"></div>
+          <h3 class="menu-card-name">Vietnamese Iced Coffee</h3>
+          <p class="menu-card-desc">Slow-dripped Robusta over condensed milk, served over crystal ice — bold, sweet, unhurried.</p>
+        </div>
+      </div>
+
+      <!-- La Sicilia Pizza -->
+      <div class="menu-card">
+        <div class="menu-card-img-wrap">
+          <img class="menu-card-img" src="https://res.cloudinary.com/daodnveud/image/upload/v1778345751/Homemade_Sicilian_Pizza_Recipe_-_The_Big_Man_s_World_pqspws.jpg" alt="La Sicilia Thin Crust Pizza" loading="lazy" style="object-position: center 40%;">
+        </div>
+        <div class="menu-card-body">
+          <span class="menu-card-category">Mains</span>
+          <div class="menu-card-line"></div>
+          <h3 class="menu-card-name">La Sicilia Thin Crust</h3>
+          <p class="menu-card-desc">Stone-fired thin crust, San Marzano tomatoes, burrata, fresh basil — Sicilian simplicity, elevated.</p>
+        </div>
+      </div>
+
+      <!-- Mediterranean Avocado Bowl -->
+      <div class="menu-card">
+        <div class="menu-card-img-wrap">
+          <img class="menu-card-img" src="https://res.cloudinary.com/daodnveud/image/upload/v1778345750/Avocado_Greek_Salad_Greek_Salad_Dressing_uthkcv.jpg" alt="Mediterranean Avocado Bowl" loading="lazy" style="object-position: center 35%;">
+        </div>
+        <div class="menu-card-body">
+          <span class="menu-card-category">Wellness</span>
+          <div class="menu-card-line"></div>
+          <h3 class="menu-card-name">Mediterranean Avocado Bowl</h3>
+          <p class="menu-card-desc">Grilled avocado, heirloom cherry tomatoes, dukkah, tahini drizzle — nourishing and luminous.</p>
+        </div>
+      </div>
+
+      <!-- Hibiscus Iced Tea -->
+      <div class="menu-card">
+        <div class="menu-card-img-wrap">
+          <img class="menu-card-img" src="https://res.cloudinary.com/daodnveud/image/upload/v1778345750/Iced_Hibiscus_Tea_With_Lemon_And_Honey__A_Refreshing_Lughnasadh_Brew_Eclectic_Witchcraft_gi2whs.jpg" alt="Hibiscus Iced Tea" loading="lazy" style="object-position: center 20%;">
+        </div>
+        <div class="menu-card-body">
+          <span class="menu-card-category">Beverages</span>
+          <div class="menu-card-line"></div>
+          <h3 class="menu-card-name">Hibiscus Iced Tea</h3>
+          <p class="menu-card-desc">Dried hibiscus flowers, lychee, rose water, a whisper of mint — vivid, floral, and cooling.</p>
+        </div>
+      </div>
+
+      <!-- Black Rice Mushroom Risotto -->
+      <div class="menu-card">
+        <div class="menu-card-img-wrap">
+          <img class="menu-card-img" src="https://res.cloudinary.com/daodnveud/image/upload/v1778345750/forbidden_black_rice_risotto_with_mushrooms_and_truffle_oil___my_primrose_hill_kitchen_lmbs7i.jpg" alt="Black Rice Mushroom Risotto" loading="lazy" style="object-position: center 45%;">
+        </div>
+        <div class="menu-card-body">
+          <span class="menu-card-category">Mains</span>
+          <div class="menu-card-line"></div>
+          <h3 class="menu-card-name">Black Rice Mushroom Risotto</h3>
+          <p class="menu-card-desc">Forbidden black rice, wild porcini, shaved truffle, aged parmesan cream — dark, earthy, profound.</p>
+        </div>
+      </div>
+
+      <!-- Lettuce Quinoa Bowl -->
+      <div class="menu-card">
+        <div class="menu-card-img-wrap">
+          <img class="menu-card-img" src="https://res.cloudinary.com/daodnveud/image/upload/v1778345750/Citrus_Chicken_Quinoa_Salad_hr7sv6.jpg" alt="Lettuce Quinoa Citrus Bowl" loading="lazy" style="object-position: center 30%;">
+        </div>
+        <div class="menu-card-body">
+          <span class="menu-card-category">Wellness</span>
+          <div class="menu-card-line"></div>
+          <h3 class="menu-card-name">Lettuce Quinoa Citrus Bowl</h3>
+          <p class="menu-card-desc">Tricolour quinoa, butter lettuce, blood orange, candied walnut, citrus vinaigrette — bright and alive.</p>
+        </div>
+      </div>
+
+      <!-- Biscoff Cheesecake -->
+      <div class="menu-card">
+        <div class="menu-card-img-wrap">
+          <img class="menu-card-img" src="https://res.cloudinary.com/daodnveud/image/upload/v1778345750/No-Bake_Biscoff_Cheesecake_ipvy2l.jpg" alt="Biscoff Cheesecake" loading="lazy" style="object-position: center 25%;">
+        </div>
+        <div class="menu-card-body">
+          <span class="menu-card-category">Patisserie</span>
+          <div class="menu-card-line"></div>
+          <h3 class="menu-card-name">Biscoff Cheesecake</h3>
+          <p class="menu-card-desc">Velvety cream cheese, Biscoff crust, caramelised Lotus drizzle — indulgent, warm, irresistible.</p>
+        </div>
+      </div>
+
+    </div><!-- /menu-track -->
+
+    <div class="scroll-dots" id="scrollDots">
+      <div class="scroll-dot active"></div>
+      <div class="scroll-dot"></div>
+      <div class="scroll-dot"></div>
+      <div class="scroll-dot"></div>
+      <div class="scroll-dot"></div>
+      <div class="scroll-dot"></div>
+      <div class="scroll-dot"></div>
+      <div class="scroll-dot"></div>
+    </div>
+
+    <div style="text-align:center; margin-top:52px;" class="reveal">
+      <a href="https://drive.google.com/file/d/1bOuCT7xS7jT8L0Pc5R7kZvAY5ExSW9rO/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-outline" style="display:inline-flex;">VIEW FULL MENU</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-left">
+      <span class="contact-section-label reveal">Get in Touch</span>
+      <h2 class="contact-headline reveal reveal-delay-1">Come, <em style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold-light)">Stay awhile</em></h2>
+
+      <div class="contact-info-block reveal reveal-delay-1">
+        <span class="contact-info-label">📞 Call Us</span>
+        <div class="contact-info-value">
+          <a href="tel:+917979932559">079799 32559</a>
+        </div>
+      </div>
+
+      <div class="contact-info-block reveal reveal-delay-2">
+        <span class="contact-info-label">📍 Address</span>
+        <div class="contact-info-value">
+          Ground Floor, Ganga Legends County,<br>
+          Ilesium Club, next to GGI International School,<br>
+          Sunarwadi, Ram Nagar, Bavdhan,<br>
+          Pune, Maharashtra 411021
+        </div>
+      </div>
+
+      <div class="contact-info-block reveal reveal-delay-3">
+        <span class="contact-info-label">🕒 Hours</span>
+        <div class="contact-info-value">Open Daily</div>
+        <div class="hours-badge">
+          <span class="hours-dot" id="hoursDot"></span>
+          <span id="hoursStatus">8:00 AM — 11:00 PM</span>
+        </div>
+      </div>
+
+      <div class="reveal" style="margin-top:8px;">
+        <a href="https://maps.app.goo.gl/4PLYgPBMYhBV1b5d6?g_st=ac" target="_blank" rel="noopener" class="luxury-cta-btn">
+          <div class="luxury-cta-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="luxury-cta-text">
+            <span class="luxury-cta-label">Directions</span>
+            <span class="luxury-cta-name">View on Google Maps</span>
+          </div>
+          <span class="luxury-cta-arrow">↗</span>
+        </a>
+
+        <a href="https://www.instagram.com/greenart.cafe_diner?igsh=aTFiM3VqdWFoZmRy" target="_blank" rel="noopener" class="luxury-cta-btn">
+          <div class="luxury-cta-icon luxury-cta-icon-insta">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fcb045" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </div>
+          <div class="luxury-cta-text">
+            <span class="luxury-cta-label">Follow Us</span>
+            <span class="luxury-cta-name">@greenart.cafe_diner</span>
+          </div>
+          <span class="luxury-cta-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-right">
+      <h3 class="reserve-title reveal" id="reserve">Reserve a Table</h3>
+
+      <a href="https://www.eazydiner.com/pune/greenart-cafe-and-diner-bavdhan-pune-708939" target="_blank" rel="noopener" class="reserve-btn reveal reveal-delay-1">
+        <span class="reserve-btn-name">Eazydiner</span>
+        <span class="reserve-btn-arrow">→</span>
+      </a>
+
+      <a href="https://www.swiggy.com/restaurants/greenart-cafe-and-diner-bavdhan-koramangala-pune-1262674/dineout" target="_blank" rel="noopener" class="reserve-btn reveal reveal-delay-2">
+        <span class="reserve-btn-name">Swiggy Dineout</span>
+        <span class="reserve-btn-arrow">→</span>
+      </a>
+
+      <a href="https://www.zomato.com/pune/greenart-cafe-and-diner-bavdhan/book" target="_blank" rel="noopener" class="reserve-btn reveal reveal-delay-3">
+        <span class="reserve-btn-name">Zomato</span>
+        <span class="reserve-btn-arrow">→</span>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- ─── CINEMATIC CLOSING IMAGE ─── -->
+  <div class="closing-image-wrap reveal">
+    <img
+      src="https://res.cloudinary.com/daodnveud/image/upload/v1778338990/ChatGPT_Image_May_9_2026_08_32_17_PM_ogze6y.png"
+      alt="Greenart Café ambience"
+      class="closing-image"
+      loading="lazy"
+    >
+    <div class="closing-image-fade"></div>
+  </div>
+
+  <!-- ─── CINEMATIC CLOSING SCENE ─── -->
+  <div class="closing-scene">
+    <div class="closing-ornament reveal">
+      <span class="closing-ornament-line"></span>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="8" cy="8" r="2.5" fill="#c9a84c" opacity="0.7"/>
+        <circle cx="8" cy="8" r="5.5" stroke="#c9a84c" stroke-width="0.6" opacity="0.3"/>
+      </svg>
+      <span class="closing-ornament-line"></span>
+    </div>
+
+    <p class="closing-body reveal reveal-delay-1">Every corner holds a quiet story.</p>
+    <p class="closing-body closing-body-accent reveal reveal-delay-2">Good food. Warm people. Unforgettable moments.</p>
+
+    <div class="closing-divider reveal reveal-delay-2"></div>
+
+    <blockquote class="closing-quote reveal reveal-delay-3">
+      <span class="closing-quote-mark">"</span>Slow down. You're home.<span class="closing-quote-mark">"</span>
+    </blockquote>
+
+    <p class="closing-attribution reveal reveal-delay-3">— Greenart Café & Diner, Bavdhan</p>
+  </div>
+
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <img src="https://res.cloudinary.com/daodnveud/image/upload/v1778063425/log_ylqol8.png" alt="Greenart" class="footer-logo">
+  <p class="footer-text">
+    Website for Greenart Café & Diner — designed by <span>Sujal Pednekar</span>
+  </p>
+  <div style="width:80px;"></div>
+</footer>
+
+<script>
+// ─── Scroll Progress
+const progress = document.getElementById('scrollProgress');
+window.addEventListener('scroll', () => {
+  const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+  progress.style.width = pct + '%';
+});
+
+// ─── Navbar scroll
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 80);
+});
+
+// ─── Hamburger menu
+const menuBtn = document.getElementById('menuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+let menuOpen = false;
+function closeMenu() { menuOpen = false; menuBtn.classList.remove('open'); mobileMenu.classList.remove('open'); document.body.style.overflow = ''; }
+menuBtn.addEventListener('click', () => {
+  menuOpen = !menuOpen;
+  menuBtn.classList.toggle('open', menuOpen);
+  mobileMenu.classList.toggle('open', menuOpen);
+  document.body.style.overflow = menuOpen ? 'hidden' : '';
+});
+mobileMenu.addEventListener('click', e => { if (e.target === mobileMenu) closeMenu(); });
+
+// ─── Reveal on scroll
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.12 });
+revealEls.forEach(el => observer.observe(el));
+
+// ─── Menu drag scroll
+const track = document.getElementById('menuTrack');
+const dots = document.querySelectorAll('.scroll-dot');
+let isDragging = false, startX, scrollLeft;
+
+track.addEventListener('mousedown', e => { isDragging = true; startX = e.pageX - track.offsetLeft; scrollLeft = track.scrollLeft; track.classList.add('grabbing'); });
+track.addEventListener('mouseleave', () => { isDragging = false; track.classList.remove('grabbing'); });
+track.addEventListener('mouseup', () => { isDragging = false; track.classList.remove('grabbing'); });
+track.addEventListener('mousemove', e => { if (!isDragging) return; e.preventDefault(); const x = e.pageX - track.offsetLeft; const walk = (x - startX) * 1.5; track.scrollLeft = scrollLeft - walk; });
+
+track.addEventListener('scroll', () => {
+  const index = Math.round(track.scrollLeft / (track.scrollWidth / dots.length));
+  dots.forEach((d, i) => d.classList.toggle('active', i === index));
+});
+
+// Smooth about image parallax
+const aboutImg = document.querySelector('.about-img');
+if (aboutImg) {
+  window.addEventListener('scroll', () => {
+    const rect = aboutImg.closest('section').getBoundingClientRect();
+    if (rect.bottom > 0 && rect.top < window.innerHeight) {
+      const pct = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
+      aboutImg.style.transform = `scale(1.08) translateY(${(pct - 0.5) * 40}px)`;
+    }
+  });
+}
+
+// ─── Dynamic Hours Status (Pune UTC+5:30)
+(function updateHoursStatus() {
+  const dot    = document.getElementById('hoursDot');
+  const label  = document.getElementById('hoursStatus');
+  if (!dot || !label) return;
+
+  // Café hours: 8:00 AM – 11:00 PM (minutes from midnight)
+  const OPEN_MIN  = 8  * 60;       // 480
+  const CLOSE_MIN = 23 * 60;       // 1380
+  const WARN      = 30;            // warning window in minutes
+
+  function getPuneMinutes() {
+    const now = new Date();
+    // UTC offset for Pune: +5h 30m = 330 minutes
+    const utcMs   = now.getTime() + now.getTimezoneOffset() * 60000;
+    const puneMs  = utcMs + 330 * 60000;
+    const pune    = new Date(puneMs);
+    return pune.getHours() * 60 + pune.getMinutes();
+  }
+
+  function applyStatus() {
+    const mins = getPuneMinutes();
+
+    let statusClass, statusText;
+
+    if (mins >= OPEN_MIN && mins < CLOSE_MIN) {
+      // Within open window
+      const minsToClose = CLOSE_MIN - mins;
+      if (minsToClose <= WARN) {
+        // Warning: closing soon
+        statusClass = 'status-warning';
+        statusText  = `Closing soon · 8:00 AM — 11:00 PM`;
+      } else if (mins - OPEN_MIN < WARN) {
+        // Warning: just opened
+        statusClass = 'status-warning';
+        statusText  = `Just opened · 8:00 AM — 11:00 PM`;
+      } else {
+        // Fully open
+        statusClass = 'status-open';
+        statusText  = `Open now · 8:00 AM — 11:00 PM`;
+      }
+    } else {
+      // Closed window — check if opening within 30 min
+      let minsToOpen;
+      if (mins < OPEN_MIN) {
+        minsToOpen = OPEN_MIN - mins;
+      } else {
+        // Past closing — next open is tomorrow
+        minsToOpen = (24 * 60 - mins) + OPEN_MIN;
+      }
+
+      if (minsToOpen <= WARN) {
+        statusClass = 'status-warning';
+        statusText  = `Opening soon · 8:00 AM — 11:00 PM`;
+      } else {
+        statusClass = 'status-closed';
+        statusText  = `Closed · Opens 8:00 AM`;
+      }
+    }
+
+    dot.className = 'hours-dot ' + statusClass;
+    label.textContent = statusText;
+  }
+
+  applyStatus();
+  // Re-evaluate every 30 seconds
+  setInterval(applyStatus, 30000);
+})();
+</script>
+</body>
+</html>
